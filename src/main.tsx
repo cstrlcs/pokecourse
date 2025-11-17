@@ -1,11 +1,20 @@
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+import App from './pages/App.tsx'
+import { BrowserRouter, Route, Routes } from 'react-router'
+import { PokemonPage } from './pages/Pokemon.tsx'
+import { Layout } from './components/Layout.tsx'
 
-/*
- * Este é o ponto de entrada principal da aplicação React.
- * 
- * O React precisa de um “elemento raiz” no HTML (geralmente chamado <div id="root">)
- * para montar toda a interface dentro dele. É aqui que o app realmente “nasce”.
- */
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(
+    <BrowserRouter>
+        <Routes>
+            <Route element={<Layout />}>
+                <Route path="/" element={<App />} />
+
+                <Route path="pokemon">
+                    <Route path=":name" element={<PokemonPage />} />
+                </Route>
+            </Route>
+        </Routes>
+    </BrowserRouter>
+)
